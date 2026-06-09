@@ -1,0 +1,121 @@
+/* ==================== Reset ==================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ==================== Base ==================== */
+body {
+  background-color: #0d0d0d;
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hidden { display: none !important; }
+
+/* ==================== Welcome Screen ==================== */
+#welcome-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  background: #000;
+  z-index: 10;
+}
+
+#start-btn {
+  padding: 15px 40px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #ff007f;
+  background: transparent;
+  border: 3px solid #ff007f;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #ff007f;
+  transition: all 0.3s ease;
+}
+
+#start-btn:hover {
+  background: #ff007f;
+  color: #fff;
+  box-shadow: 0 0 30px #ff007f;
+}
+
+/* ==================== Countdown ==================== */
+#countdown {
+  font-size: 80px;
+  font-weight: bold;
+  color: #ff007f;
+  text-shadow: 0 0 20px #ff007f;
+  animation: pulse 0.6s ease-in-out;
+}
+
+/* ==================== Main Content ==================== */
+#main-content {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+.main-title {
+  position: absolute;
+  top: 15%;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(20px, 4vw, 36px);
+  color: #ff007f;
+  text-shadow: 0 0 15px #ff007f, 0 0 30px #ff007f;
+  z-index: 5;
+  animation: pulse 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ==================== Canvas ==================== */
+#fireworksCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ==================== Floating Messages ==================== */
+#message-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.floating-msg {
+  position: absolute;
+  bottom: -60px;
+  background: rgba(255, 0, 127, 0.15);
+  border: 1.5px solid rgba(255, 0, 127, 0.6);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: #fff;
+  white-space: nowrap;
+  animation: floatUp var(--duration, 8s) linear forwards;
+}
+
+/* ==================== Animations ==================== */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(0); opacity: 0; }
+  8%   { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
